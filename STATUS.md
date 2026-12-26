@@ -18,3 +18,7 @@
 | Teste em sessão real | A combinar | Depende do jogo aberto |
 
 Ao iniciar uma tarefa, registrar responsável, branch e arquivos envolvidos. Ao terminar, acrescentar evidências, testes pendentes e próximo passo. Não registrar identificadores pessoais.
+
+## Integração ARC — em andamento
+
+Codex trabalha na branch feat/arc-bridge, em worktree separado. Escopo: bridge/, testes offline e documentação. O contrato listarCatalogo() de CLAUDE.md permanece válido. O jogo está fechado nesta etapa.
