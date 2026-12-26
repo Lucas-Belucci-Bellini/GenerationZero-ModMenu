@@ -38,7 +38,7 @@ node mecanicas/itens/aplicar.cjs
 node mecanicas/spawn/aplicar.cjs
 ```
 
-A tradução desta branch tem 492 textos. A compilação nova usou os arquivos de `nativo/` da árvore do Codex, com 626. Vale enviar essa versão.
+A tradução com 626 entradas foi integrada em feat/arc-bridge.
 
 `nativo/cmake.patch` está corrompido na linha 9 e não aplica. Use o `CMakeLists.txt` já corrigido da árvore do Codex. O original copia a DLL para a pasta do jogo ao compilar.
 

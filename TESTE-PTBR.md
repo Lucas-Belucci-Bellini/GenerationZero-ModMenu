@@ -1,5 +1,11 @@
 # Aurora em partida solo • 26/12/2026
 
+## Atualização após integração com Claude
+
+A versão instalada confere com o SHA-256 410F3E6F…77CF291C registrado em [Mecânicas](MECANICAS-STATUS.md). Mantida sem substituição. A tradução tem 626 entradas verificadas em árvore limpa. A segunda queda às 16h21min24s repetiu a assinatura de 16h15min42s. Claude reproduziu o bloqueio de WM_PAINT em janela isolada e corrigiu o filtro. A sessão posterior de 2h38 terminou sem queda segundo o registro do Claude.
+
+Jogador e inventário tiveram leitura de saúde e entregas registradas. Veículos exibiu categorias em português. O jogador relatou criação de grupos em partida. Falta confirmar contagem para missões, efeitos nos veículos, teleporte e hora/clima separadamente. Jogo fechado na conferência final. As versões e testes abaixo são históricos.
+
 ## Para o Claude
 
 A versão anterior abriu pelo F5. Jogador e inventário mostrou o personagem e F3 ocultou o HUD. O INI salvo depois da queda contém HideHud=0. Veículos e Máquinas abriram em teste anterior. Ainda falta comprovar os efeitos em cada página. Não contabilizar abertura como teste funcional.

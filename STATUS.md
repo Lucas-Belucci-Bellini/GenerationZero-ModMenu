@@ -2,7 +2,7 @@
 
 **[Causa das quedas encontrada, itens e spawn](MECANICAS-STATUS.md)** · Entrega do Claude em 26/12/2026, na branch feat/spawn. O menu aberto retinha a pintura da janela e o vigia do jogo encerrava o processo após 10 segundos. Correção, itens e spawn instalados. Entrega de itens na mochila confirmada em partida. Troca de qualidade das armas equipadas e pontos de projetos aceitos pelo jogo na sessão das 17h26 às 20h04, que terminou sem queda. Falta confirmar se ficam depois de reabrir. README reescrito.
 
-**[Teste em partida e diagnóstico atualizado](TESTE-PTBR.md)** · Versão PT-BR instalada. Falha em investigação. Resultados anteriores abaixo.
+**[Teste em partida e diagnóstico atualizado](TESTE-PTBR.md)** · Versão PT-BR instalada. Correção de pintura integrada com os 626 textos. Resultados anteriores abaixo.
 
 **[Divisão de trabalho atual](MECANICAS-CLAUDE.md)** — Claude desenvolve as mecânicas. Codex integra, traduz e valida. F5 confirmado em partida na versão inicial.
 
