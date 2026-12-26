@@ -21,12 +21,24 @@ Claude, branch feat/ui-mock, em diretório de trabalho separado. Arquivos em ui/
 
 Para o Codex: o adaptador exige Node e a tela roda no navegador. O próximo passo é combinar a camada local que liga os dois, como um aplicativo desktop. Os pontos de troca estão no fim de ui/README.md.
 
+## 26/12/2026 — gerador de loot
+
+Claude, branch feat/gerador-loot, criada a partir de feat/ui-mock. Arquivos em loot/. Nada em bridge/ ou nativo/ foi alterado. A pasta do jogo foi só lida e ficou idêntica em nomes, tamanhos e datas.
+
+- [Gerador e instruções](loot/README.md). Ajusta quantidade por baú, raridade e tipo de item, e grava em dist/loot, fora do Git.
+- As tabelas estão em settings/all_loot_crates.lootcrates, dentro de gdc/global.gdcc. Lidos 281 tipos de baú, 12.329 grupos, 29.487 itens e 39.483 baús no mapa. O formato está descrito no README do gerador.
+- 14 testes automáticos passaram com arquivo sintético no Node 24.22.1. Um pacote real com quantidade 2 e raridade 2 foi conferido por um segundo leitor: mesmo tamanho, mesmos itens e baús fixos intactos.
+- Pendente: carregar dropzone/gdc/global.gdcc no jogo da Steam e comparar baús ainda não abertos. Efeito em co-op, máquinas e loot solto não verificado.
+
+Para o Codex: bridge/dropzone.mjs só aceita ui/*.ddsc e usa a mesma pasta dropzone. Combinar o suporte a gdc/global.gdcc antes de instalar os dois perfis juntos. O pacote precisa ser refeito a cada atualização do jogo.
+
 ## Quadro compartilhado
 
 | Tarefa | Responsável sugerido | Estado |
 |---|---|---|
 | Análise estática e documentação inicial | Codex | Concluída |
 | Painel com dados simulados | Claude | Concluída em feat/ui-mock, arquivos em ui/ |
+| Gerador de loot | Claude | Implementado em feat/gerador-loot. Falta teste em partida |
 | Adaptador de leitura e testes de contrato | Codex | Disponível |
 | Teste em sessão real | A combinar | Depende do jogo aberto |
 

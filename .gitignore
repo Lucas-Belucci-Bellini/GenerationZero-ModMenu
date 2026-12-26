@@ -17,3 +17,4 @@ steam_autocloud.vdf
 build/
 dist/
 node_modules/
+*.gdcc
