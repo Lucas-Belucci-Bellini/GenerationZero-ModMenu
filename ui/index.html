@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- connect-src 'none' impede qualquer chamada de rede enquanto a página usa dados simulados. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Painel de mods | Generation Zero</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2318211f'/%3E%3Cpath d='M3 8h10M8 3v10' stroke='%23e0a83a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#principal">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="marca">
+      <h1>Painel de mods</h1>
+      <p id="sessao"></p>
+    </div>
+    <div class="conexao">
+      <p id="estado" class="estado" role="status"></p>
+      <button type="button" id="consultar" class="botao">Consultar de novo</button>
+    </div>
+  </header>
+
+  <nav class="secoes" aria-label="Seções">
+    <a href="#inicio">Início</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#favoritos">Favoritos</a>
+    <a href="#diagnostico">Diagnóstico</a>
+  </nav>
+
+  <main id="principal" tabindex="-1">
+    <section id="secao-inicio" class="rolagem" aria-labelledby="titulo-inicio" hidden>
+      <h2 id="titulo-inicio"></h2>
+      <p id="texto-inicio" class="abertura"></p>
+      <dl id="contagens" class="contagens"></dl>
+      <p><a class="botao principal" href="#catalogo">Abrir o catálogo</a></p>
+      <h3>Teclado</h3>
+      <dl class="teclas">
+        <div><dt><kbd>/</kbd></dt><dd>Ir para a busca</dd></div>
+        <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Percorrer a lista e ver os detalhes</dd></div>
+        <div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Primeiro e último item da lista</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Favoritar o item em foco</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Limpar a busca</dd></div>
+      </dl>
+    </section>
+
+    <section id="secao-lista" aria-labelledby="titulo-lista" hidden>
+      <div class="ferramentas">
+        <h2 id="titulo-lista"></h2>
+        <div class="busca">
+          <label for="busca">Buscar por nome, descrição ou tipo</label>
+          <input type="search" id="busca" autocomplete="off" spellcheck="false">
+        </div>
+        <fieldset class="filtro">
+          <legend>Mostrar</legend>
+          <label><input type="radio" name="tipo" value="todos" checked><span>Tudo</span></label>
+          <label><input type="radio" name="tipo" value="funcao"><span>Funções</span></label>
+          <label><input type="radio" name="tipo" value="variavel"><span>Variáveis</span></label>
+        </fieldset>
+        <p id="contagem" role="status"></p>
+      </div>
+      <p id="aviso-favoritos" class="aviso" role="status"></p>
+      <div class="rolagem">
+        <ul id="lista" class="lista" aria-labelledby="titulo-lista"></ul>
+        <button type="button" id="mais" class="botao" hidden></button>
+        <div id="vazio" class="vazio" hidden></div>
+      </div>
+    </section>
+
+    <section id="secao-diagnostico" class="rolagem" aria-labelledby="titulo-diagnostico" hidden>
+      <h2 id="titulo-diagnostico">Diagnóstico</h2>
+      <dl id="diagnostico" class="ficha"></dl>
+      <h3>Problemas da última consulta</h3>
+      <ul id="problemas" class="problemas"></ul>
+      <div id="simulador" hidden>
+        <h3>Testar respostas</h3>
+        <p>Escolha o que o provedor fictício deve responder. A escolha volta ao padrão quando a página é recarregada.</p>
+        <label for="cenario">Resposta simulada</label>
+        <select id="cenario"></select>
+      </div>
+    </section>
+  </main>
+
+  <aside id="detalhes" class="detalhes" aria-label="Detalhes do item" hidden></aside>
+
+  <noscript>O painel precisa de JavaScript para funcionar.</noscript>
+
+  <script src="js/logica.js"></script>
+  <script src="js/dados-simulados.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index d58e8bc..a053650 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -40,27 +40,8 @@ add_subdirectory(deps/imgui-cmake)
+ # minhook library
+ #
+ add_subdirectory(deps/minhook)
+
+-#
+-# meow-hook library
+-#
+-add_library(meow-hook STATIC)
+-target_include_directories(meow-hook PRIVATE
+-    deps/meow-hook/include
+-)
+-target_compile_definitions(meow-hook PRIVATE
+-    NOMINMAX
+-)
+-file(GLOB MEOW_HOOK_SOURCES
+-    "deps/meow-hook/src/pattern_search.cc"
+-    "deps/meow-hook/src/instruction_set.cc"
+-    "deps/meow-hook/src/instruction_set.h"
+-    "deps/meow-hook/include/meow_hook/pattern_search.h"
+-    "deps/meow-hook/include/meow_hook/util.h"
+-)
+-target_sources(meow-hook PRIVATE ${MEOW_HOOK_SOURCES})
+-
+ #
+ # xinput9_1_0 main project (DLL)
+ #
+ add_library(xinput9_1_0 SHARED)
+@@ -84,35 +65,5 @@ list(REMOVE_ITEM XINPUT_SOURCES ${GENERATOR_SOURCES})
+
+ target_sources(xinput9_1_0 PRIVATE ${XINPUT_SOURCES} src/xinput9_1_0.def ${CMAKE_CURRENT_BINARY_DIR}/generated/resource.rc)
+ target_link_libraries(xinput9_1_0 PRIVATE fw1 minhook imgui)
+
+-# set the DEF file (MSVC only)
+-if(MSVC)
+-    set_target_properties(xinput9_1_0 PROPERTIES
+-        LINK_FLAGS "/DEF:${CMAKE_CURRENT_SOURCE_DIR}/src/xinput9_1_0.def"
+-    )
+-else()
+-    # For MinGW/GCC, use different approach for DEF files
+-    set_target_properties(xinput9_1_0 PROPERTIES
+-        LINK_FLAGS "-Wl,--def,${CMAKE_CURRENT_SOURCE_DIR}/src/xinput9_1_0.def"
+-    )
+-endif()
+-
+-# post-build command to copy DLL
+-add_custom_command(TARGET xinput9_1_0 POST_BUILD
+-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+-    $<TARGET_FILE:xinput9_1_0>
+-    "C:/Program Files (x86)/Steam/steamapps/common/GenerationZero/xinput9_1_0.dll"
+-    COMMENT "Copying xinput9_1_0.dll to Generation Zero directory"
+-)
+-
+-#
+-# address-generator console app
+-#
+-add_executable(address-generator)
+-file(GLOB_RECURSE GENERATOR_SOURCES "src/generator/*")
+-target_sources(address-generator PRIVATE ${GENERATOR_SOURCES})
+-target_include_directories(address-generator PRIVATE deps/meow-hook/include)
+-target_link_libraries(address-generator PRIVATE meow-hook)
+-
+-# set startup project
+-set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT xinput9_1_0)
++target_compile_options(xinput9_1_0 PRIVATE /utf-8)
