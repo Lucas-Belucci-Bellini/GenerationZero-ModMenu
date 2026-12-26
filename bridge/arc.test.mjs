@@ -63,3 +63,13 @@ test('nova leitura após desconexão não reutiliza dados antigos', async () => 
   online = true
   assert.equal((await p.listarCatalogo()).estado,'conectado')
 })
+
+test('sem ARC oficial o provedor não envia HTTP', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', () => ok())
+  for (const motivo of ['jogo_fechado','arc_indisponivel','outro_processo','assinatura_invalida']) {
+    const r = await criarProvedor({ verificar: async () => motivo }).listarCatalogo()
+    assert.equal(r.erros.steam, motivo)
+    assert.equal(r.estado,'desconectado')
+  }
+  assert.equal(fetch.mock.callCount(),0)
+})

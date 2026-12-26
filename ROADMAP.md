@@ -1,5 +1,7 @@
 # Propostas para o menu
 
+> **Alvo obrigatório: Generation Zero original da Steam (GenerationZero_F.exe).** A versão de desenvolvimento e o F9 nativo dela ficam fora do produto. ARC é opcional e não foi detectado no teste com a Steam. Priorizar painel externo independente. Desativar controles sem integração comprovada. Simulação apenas para desenvolvimento, identificada como tal. Esta decisão substitui as propostas anteriores.
+
 As prioridades abaixo são sugestões. Ainda não há framework escolhido nem funções implementadas.
 
 | Etapa | Entrega | Critério de conclusão |

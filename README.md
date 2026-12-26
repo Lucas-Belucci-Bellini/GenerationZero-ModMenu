@@ -1,10 +1,12 @@
 # Generation Zero Mod Menu
 
+> **Alvo obrigatório: Generation Zero original da Steam (GenerationZero_F.exe).** A versão de desenvolvimento e o F9 nativo dela ficam fora do produto. ARC é opcional e não foi detectado no teste com a Steam. Priorizar painel externo independente. Desativar controles sem integração comprovada. Simulação apenas para desenvolvimento, identificada como tal. Esta decisão substitui as propostas anteriores.
+
 Projeto independente para criar um menu de mods para Generation Zero no PC.
 
 ## Primeiro objetivo
 
-Criar um protótipo navegável em português com abertura por F9, busca de opções e indicação de quais funções estão ativas. A primeira versão usará dados simulados para testar a interface sem modificar o jogo.
+Criar um protótipo navegável em português com busca de opções e indicação de quais funções estão ativas. A primeira versão usará dados simulados para testar a interface sem modificar o jogo.
 
 ## Desenvolvimento
 

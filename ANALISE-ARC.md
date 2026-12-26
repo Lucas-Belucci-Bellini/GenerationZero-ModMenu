@@ -1,5 +1,7 @@
 # Generation Zero e Apex Remote Console
 
+> **Alvo obrigatório: Generation Zero original da Steam (GenerationZero_F.exe).** A versão de desenvolvimento e o F9 nativo dela ficam fora do produto. ARC é opcional e não foi detectado no teste com a Steam. Priorizar painel externo independente. Desativar controles sem integração comprovada. Simulação apenas para desenvolvimento, identificada como tal. Esta decisão substitui as propostas anteriores.
+
 ## Decisão proposta
 
 Construir um painel local em português e validar primeiro a leitura de dados. O ARC demonstra que um cliente separado pode conversar com a versão de desenvolvimento via HTTP. Isso permite testar a integração antes de investir em uma sobreposição dentro do jogo.

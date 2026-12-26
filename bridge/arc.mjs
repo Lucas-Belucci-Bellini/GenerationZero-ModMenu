@@ -14,14 +14,14 @@ function normalizar(item, chave) {
   return { nome, parametros: Array.isArray(p) ? p : (p.trim() ? [p.trim()] : []) }
 }
 
-export function criarProvedor({ requisitar = globalThis.fetch, limiteMs = 2500 } = {}) {
+export function criarProvedor({ requisitar, verificar = verificarLocal, limiteMs = 2500 } = {}) {
   if (!Number.isInteger(limiteMs) || limiteMs < 1 || limiteMs > 60000) {
     throw new RangeError('Prazo inválido')
   }
   async function consultar(chave, rota) {
     const signal = AbortSignal.timeout(limiteMs)
     try {
-      const resposta = await requisitar(origem + rota, {
+      const resposta = await (requisitar ?? globalThis.fetch)(origem + rota, {
         method: 'GET', credentials: 'omit', redirect: 'error',
         cache: 'no-store', referrerPolicy: 'no-referrer', signal
       })
@@ -40,6 +40,12 @@ export function criarProvedor({ requisitar = globalThis.fetch, limiteMs = 2500 }
   }
 
   async function listarCatalogo() {
+    if (!requisitar) {
+      const motivo = await verificar().catch(() => 'verificacao_falhou')
+      if (motivo !== 'steam_ok') {
+        return { estado: 'desconectado', funcoes: [], variaveis: [], erros: { steam: motivo } }
+      }
+    }
     const [f, v] = await Promise.all([
       consultar('functions', '/function_list'),
       consultar('variables', '/variable_list')
@@ -60,3 +66,11 @@ export function criarProvedor({ requisitar = globalThis.fetch, limiteMs = 2500 }
 }
 
 export const { listarCatalogo } = criarProvedor()
+
+async function verificarLocal() {
+  if (globalThis.process?.platform !== 'win32' || !globalThis.process?.versions?.node) {
+    return 'requer_node_windows'
+  }
+  const { verificarSteam } = await import('./steam.mjs')
+  return verificarSteam()
+}

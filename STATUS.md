@@ -1,5 +1,7 @@
 # Diário de trabalho
 
+> **Alvo obrigatório: Generation Zero original da Steam (GenerationZero_F.exe).** A versão de desenvolvimento e o F9 nativo dela ficam fora do produto. ARC é opcional e não foi detectado no teste com a Steam. Priorizar painel externo independente. Desativar controles sem integração comprovada. Simulação apenas para desenvolvimento, identificada como tal. Esta decisão substitui as propostas anteriores.
+
 ## 26/12/2026 — preparação e análise
 
 - Instalados e verificados 862 arquivos do pacote na pasta local do jogo, sem substituir arquivos existentes. Os erros de DLL não reapareceram na abertura pela pasta correta.
@@ -28,3 +30,7 @@ Codex trabalha na branch feat/arc-bridge, em worktree separado. Escopo: bridge/,
 - [Adaptador e instruções](bridge/README.md) disponíveis em feat/arc-bridge. Contrato listarCatalogo() implementado com diagnóstico por lista. Nenhuma edição em ui/.
 - 10 testes offline passaram. O diagnóstico Windows detectou a ausência de serviço e não enviou consultas.
 - Próximo passo: validar os campos com o jogo aberto e conferir se a interface consegue consultar o ARC pelo navegador. O teste de posição segue pendente.
+
+## Teste pela Steam — alvo oficial
+
+Steam iniciou GenerationZero_F.exe com assinatura válida. Processo respondendo. Não havia ouvinte local do ARC na porta 8000 nas verificações. O primeiro diagnóstico Node excedeu o prazo de verificação. Após ampliar o prazo do PowerShell para 45 segundos, o diagnóstico retornou arc_indisponivel sem consultar HTTP. Os 11 testes automatizados passaram. Arquivos extras do pacote anterior ainda estavam no diretório. Falta confirmar em instalação limpa e em partida. Não há comprovação de controle do jogo normal pelo ARC.

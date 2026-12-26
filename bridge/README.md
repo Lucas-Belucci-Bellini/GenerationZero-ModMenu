@@ -1,5 +1,7 @@
 # Catálogo ARC em modo de leitura
 
+> **Alvo obrigatório: Generation Zero original da Steam (GenerationZero_F.exe).** A versão de desenvolvimento e o F9 nativo dela ficam fora do produto. ARC é opcional e não foi detectado no teste com a Steam. Priorizar painel externo independente. Desativar controles sem integração comprovada. Simulação apenas para desenvolvimento, identificada como tal. Esta decisão substitui as propostas anteriores.
+
 Módulo JavaScript ESM sem dependências. Testado com Node 24.22.1. Não inicia o jogo nem acessa saves. Não há servidor próprio. O módulo não consulta nada ao ser importado.
 
 ## Testar a partir da raiz do repositório
@@ -13,7 +15,7 @@ O primeiro comando roda offline. O segundo verifica o nome do processo que escut
 
 ## Integração com a interface
 
-Exemplo para um módulo diretamente em ui/. Manter a simulação até validar a sessão local. Importar de um módulo servido por HTTP local ou empacotado. Testar as permissões de origem do navegador.
+Exemplo para Node no Windows, na camada local do aplicativo. O navegador sozinho retorna requer_node_windows. O provedor padrão verifica nome, PID do ouvinte e assinatura válida do executável antes do HTTP. A injeção de requisitar é exclusiva para testes.
 
 ~~~js
 import { listarCatalogo } from '../bridge/arc.mjs'
@@ -21,7 +23,7 @@ import { listarCatalogo } from '../bridge/arc.mjs'
 const { estado, funcoes, variaveis, erros } = await listarCatalogo()
 ~~~
 
-- Cada chamada faz dois GET em paralelo em http://127.0.0.1:8000, somente /function_list e /variable_list. Prazo padrão de 2500 ms por consulta. Sem repetição, credenciais ou redirecionamentos. A chamada direta não executa a verificação de processo do PowerShell.
+- Após aprovação local, cada chamada faz dois GET em paralelo em http://127.0.0.1:8000, somente /function_list e /variable_list. Prazo padrão de 2500 ms por consulta. Sem repetição, credenciais ou redirecionamentos. O provedor padrão também verifica o processo.
 - funcoes contém objetos com nome e parametros. Uma assinatura textual vira um único elemento, texto vazio vira lista vazia e arrays mantêm o formato recebido. Validar os elementos antes de exibir como texto. variaveis contém nome e tipo.
 - conectado indica duas listas válidas, mesmo vazias. parcial preserva itens válidos quando há descarte ou falha de uma lista. desconectado indica falhas de transporte ou prazo em ambas. erro indica nenhuma lista válida com pelo menos uma falha HTTP ou de conteúdo.
 - erros é um objeto opcional para a interface, com chaves funcoes ou variaveis. Valores possíveis incluem rede, tempo_esgotado, formato, json_invalido, http_503 e itens_invalidos:1. Falhas de origem do navegador também podem aparecer como rede.
