@@ -2,7 +2,9 @@
   <img src="docs/aurora-gz.svg" alt="Aurora GZ, menu de mods para Generation Zero em português, com uma ilustração da lista de páginas do menu" width="100%">
 </p>
 
-# Aurora GZ
+# Aurora GZ 1.0
+
+[**Baixar Aurora GZ 1.0 para Windows x64**](https://github.com/Lucas-Belucci-Bellini/GenerationZero-ModMenu/releases/download/v1.0/Aurora-GZ-v1.0-win64.zip) · [Notas da versão](RELEASE-1.0.md)
 
 Menu de mods em português para o **Generation Zero** da Steam. Aperte **F5** durante a partida e mude as regras: vida infinita, itens de fim de jogo na mochila, clima sob controle e um Tanque com escolta na sua frente, se for isso que você quer.
 
@@ -77,7 +79,7 @@ Todas as teclas de função podem ser trocadas em **Configurações**.
 
 ## Instalar
 
-O repositório guarda só o código. Você precisa do arquivo `xinput9_1_0.dll` já [compilado](#compilar).
+Baixe e extraia o ZIP da versão 1.0. Use a DLL incluída.
 
 1. Feche o jogo.
 2. Copie a pasta `Documentos\Avalanche Studios\GenerationZero\Saves` para um lugar seguro.
@@ -103,10 +105,10 @@ Situação em 26/12/2026, na versão da Steam:
 | Itens na mochila | ✅ Mais de 300 entregas aceitas pelo jogo |
 | Qualidade das armas | ✅ Seis trocas aceitas pelo jogo |
 | Pontos de projetos | ✅ Mais de 90 ajustes aceitos pelo jogo |
-| Itens, qualidade e pontos depois de salvar e reabrir | 🟡 Falta confirmar |
-| Entrega no armazém da base | 🟡 Falta confirmar |
-| Criação em quantidade, formações e grupos | 🟡 Instalada, falta confirmar em partida |
-| Demais controles, herdados do projeto original | 🟡 Aqui não foram conferidos um a um |
+| Itens, qualidade e pontos depois de salvar e reabrir | ✅ Confirmado pelo jogador em partida |
+| Entrega no armazém da base | ✅ Confirmado pelo jogador em partida |
+| Criação em quantidade, formações e grupos | ✅ Confirmado pelo jogador em partida |
+| Demais controles, herdados do projeto original | ✅ Confirmado pelo jogador em partida |
 | Multiplayer, Xbox e Microsoft Store | ❌ Fora do escopo |
 
 Os detalhes técnicos e o roteiro de validação estão em [MECANICAS-STATUS.md](MECANICAS-STATUS.md).
@@ -116,11 +118,12 @@ Os detalhes técnicos e o roteiro de validação estão em [MECANICAS-STATUS.md]
 Requisitos: Windows, Git, [Node.js](https://nodejs.org), CMake e as ferramentas de C++ do Visual Studio 2022.
 
 > [!IMPORTANT]
-> Hoje o repositório sozinho ainda não basta para compilar. O `nativo/cmake.patch` está corrompido, e o `CMakeLists.txt` original copia a DLL direto para a pasta do jogo. Ajuste esse arquivo antes, como descrito em [MECANICAS-STATUS.md](MECANICAS-STATUS.md#aplicação). As dependências estão em [AURORA.md](AURORA.md).
+O patch de compilação foi regenerado e validado sobre a versão 1.5.1. Aplique conforme o README.
 
 O Aurora é aplicado por cima do Generation Zero Console Thingy 1.5.1. Com a árvore original em `build/console`, rode na raiz, nesta ordem:
 
 ```powershell
+git -C build/console apply ../../nativo/cmake.patch
 node nativo/adaptar.cjs
 node nativo/traduzir.cjs
 node mecanicas/estabilidade/aplicar.cjs
@@ -134,12 +137,9 @@ A DLL sai em `build/native/out/Release/Release`.
 
 Para testar as regras sem abrir o jogo, use os comandos da seção [Testes](MECANICAS-STATUS.md#testes). São 39 verificações.
 
-## Próximos passos
+## Manutenção
 
-- Confirmar em partida os itens marcados com 🟡.
-- Corrigir o `cmake.patch` e enviar a tradução completa. A deste repositório tem 492 textos, e a versão instalada usa 626.
-- Mostrar no menu os controles que já existem no código, mas estão escondidos: eventos do mundo, gravidade e filtros de imagem.
-- Testar em partida o gerador de loot, que muda a quantidade e a raridade dos baús. Ele está na branch `feat/gerador-loot`.
+A versão 1.0 encerra o desenvolvimento de novas funções por enquanto. A prioridade é corrigir eventuais falhas.
 
 ## Estrutura
 

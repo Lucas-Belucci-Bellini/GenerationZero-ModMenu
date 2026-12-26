@@ -1,6 +1,8 @@
 # Aurora GZ • menu nativo para modo solo
 
-**[Teste em partida e diagnóstico atualizado](TESTE-PTBR.md)** · Versão PT-BR instalada. Falha em investigação. Resultados anteriores abaixo.
+**[Aurora GZ 1.0](RELEASE-1.0.md)** · 626 textos, correção do travamento e mecânicas integradas. Projeto em manutenção. Planos e resultados anteriores ficam como histórico.
+
+**[Teste em partida e diagnóstico atualizado](TESTE-PTBR.md)** · Versão PT-BR instalada. Correção de pintura integrada na versão 1.0. Resultados anteriores abaixo.
 
 **[Divisão de trabalho atual](MECANICAS-CLAUDE.md)** — Claude desenvolve as mecânicas. Codex integra, traduz e valida. F5 confirmado em partida na versão inicial.
 

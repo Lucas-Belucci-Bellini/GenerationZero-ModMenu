@@ -2,11 +2,10 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 index d58e8bc..a053650 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -40,27 +40,8 @@ add_subdirectory(deps/imgui-cmake)
- # minhook library
+@@ -41,25 +41,6 @@ add_subdirectory(deps/imgui-cmake)
  #
  add_subdirectory(deps/minhook)
-
+ 
 -#
 -# meow-hook library
 -#
@@ -29,12 +28,10 @@ index d58e8bc..a053650 100644
  #
  # xinput9_1_0 main project (DLL)
  #
- add_library(xinput9_1_0 SHARED)
-@@ -84,35 +65,5 @@ list(REMOVE_ITEM XINPUT_SOURCES ${GENERATOR_SOURCES})
-
+@@ -85,34 +66,4 @@ list(REMOVE_ITEM XINPUT_SOURCES ${GENERATOR_SOURCES})
  target_sources(xinput9_1_0 PRIVATE ${XINPUT_SOURCES} src/xinput9_1_0.def ${CMAKE_CURRENT_BINARY_DIR}/generated/resource.rc)
  target_link_libraries(xinput9_1_0 PRIVATE fw1 minhook imgui)
-
+ 
 -# set the DEF file (MSVC only)
 -if(MSVC)
 -    set_target_properties(xinput9_1_0 PROPERTIES

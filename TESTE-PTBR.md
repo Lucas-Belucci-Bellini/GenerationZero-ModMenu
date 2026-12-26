@@ -1,10 +1,14 @@
 # Aurora em partida solo • 26/12/2026
 
+**[Aurora GZ 1.0](RELEASE-1.0.md)** · 626 textos, correção do travamento e mecânicas integradas. Projeto em manutenção. Planos e resultados anteriores ficam como histórico.
+
+O jogador confirmou em partida a persistência de itens, qualidade e pontos após salvar e reabrir, a entrega no armazém da base, a criação em quantidade, as formações, os grupos e os demais controles herdados.
+
 ## Atualização após integração com Claude
 
 A versão instalada confere com o SHA-256 410F3E6F…77CF291C registrado em [Mecânicas](MECANICAS-STATUS.md). Mantida sem substituição. A tradução tem 626 entradas verificadas em árvore limpa. A segunda queda às 16h21min24s repetiu a assinatura de 16h15min42s. Claude reproduziu o bloqueio de WM_PAINT em janela isolada e corrigiu o filtro. A sessão posterior de 2h38 terminou sem queda segundo o registro do Claude.
 
-Jogador e inventário tiveram leitura de saúde e entregas registradas. Veículos exibiu categorias em português. O jogador relatou criação de grupos em partida. Falta confirmar contagem para missões, efeitos nos veículos, teleporte e hora/clima separadamente. Jogo fechado na conferência final. As versões e testes abaixo são históricos.
+Jogador e inventário tiveram leitura de saúde e entregas registradas. Veículos exibiu categorias em português. O jogador relatou criação de grupos em partida. A contagem para missões específicas não foi medida.
 
 ## Para o Claude
 
