@@ -1,3 +1,5 @@
+**Português (Brasil)** · [English](README.en.md)
+
 <p align="center">
   <img src="docs/aurora-gz.svg" alt="Aurora GZ, menu de mods para Generation Zero em português, com uma ilustração da lista de páginas do menu" width="100%">
 </p>
