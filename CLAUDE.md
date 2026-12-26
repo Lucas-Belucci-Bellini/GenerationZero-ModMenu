@@ -1,0 +1,26 @@
+# Guia de colaboração
+
+Leia [STATUS.md](STATUS.md), [ANALISE-ARC.md](ANALISE-ARC.md), [ROADMAP.md](ROADMAP.md) e [VALIDACAO.md](VALIDACAO.md) antes de implementar. Este repositório começa com documentação. O código do ARC original fica fora dele.
+
+## Primeira tarefa sugerida para Claude
+
+Criar o painel local em PT-BR dentro de ui/ na branch feat/ui-mock. Trabalhar com dados fictícios, sem iniciar o jogo nem acessar saves. Usar nomes originais das funções na busca e descrições traduzidas na tela. Não depender de CDN. Documentar como abrir e testar em ui/README.md.
+
+Contrato proposto para separar tela e integração. A tela consome um provedor assíncrono com método listarCatalogo(). Exemplo de retorno simulado:
+
+~~~json
+{
+  "estado": "simulacao",
+  "funcoes": [{"nome": "exemploPosicao", "parametros": []}],
+  "variaveis": [{"nome": "exemploEscala", "tipo": "float"}]
+}
+~~~
+
+Estados previstos: simulacao, conectando, conectado, parcial, desconectado e erro. O adaptador futuro em bridge/ converte os campos reais. Este exemplo representa a interface interna do projeto.
+
+## Entrega e coordenação
+
+- Validar busca sem acentos, favoritos após recarregar, teclado, lista vazia e erro de conexão. O modo simulado deve fazer zero chamadas ao jogo.
+- Registrar progresso em STATUS.md. Usar branches e diretórios de trabalho separados se houver edição simultânea. Evitar trocar a branch de outra sessão.
+- Deixar bridge/ para a integração. Combinar mudanças de contrato antes de alterar os dois lados.
+- Manter executáveis, assets de terceiros, credenciais, logs pessoais e saves fora do Git. Não copiar os scripts originais para o projeto.

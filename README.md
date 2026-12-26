@@ -17,3 +17,11 @@ O projeto está na fase de planejamento. Ainda não há uma versão executável.
 ## Arquivos locais
 
 Mantenha a instalação do jogo, pacotes de terceiros, saves e credenciais fora do repositório.
+
+## Documentação compartilhada
+
+- [Andamento e tarefas](STATUS.md)
+- [Análise técnica dos consoles](ANALISE-ARC.md)
+- [Funcionalidades propostas](ROADMAP.md)
+- [Plano de testes](VALIDACAO.md)
+- [Guia para Claude](CLAUDE.md)

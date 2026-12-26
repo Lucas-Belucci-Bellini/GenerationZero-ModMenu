@@ -1,0 +1,20 @@
+# Diário de trabalho
+
+## 26/12/2026 — preparação e análise
+
+- Instalados e verificados 862 arquivos do pacote na pasta local do jogo, sem substituir arquivos existentes. Os erros de DLL não reapareceram na abertura pela pasta correta.
+- O executável modificado abriu e exibiu informações de desenvolvimento. Assinatura com HashMismatch. O Defender não detectou ameaça no executável examinado, o que não comprova segurança. A abertura do menu por F9 ficou sem confirmação.
+- Identificadas as pastas Saves/<perfil> e Saves/delivery_inHouseDevBranchCata/<perfil> em Documentos/Avalanche Studios/GenerationZero. Backup de ambas em Backup-GZ-20261226-135525, fora do Git. Copiados savegame e savegame.bac da Steam para o perfil de desenvolvimento com o jogo fechado. Hashes conferidos. Carregamento do progresso ainda sem confirmação.
+- Criado o repositório privado com branch main. A conexão Git local usa HTTPS. Primeiro commit e84991d.
+- Comparados os arquivos web, inspecionadas V1 e V2 e documentado o protocolo esperado. Nenhuma alteração no jogo durante a análise.
+
+## Quadro compartilhado
+
+| Tarefa | Responsável sugerido | Estado |
+|---|---|---|
+| Análise estática e documentação inicial | Codex | Concluída |
+| Painel com dados simulados | Claude | Disponível |
+| Adaptador de leitura e testes de contrato | Codex | Disponível |
+| Teste em sessão real | A combinar | Depende do jogo aberto |
+
+Ao iniciar uma tarefa, registrar responsável, branch e arquivos envolvidos. Ao terminar, acrescentar evidências, testes pendentes e próximo passo. Não registrar identificadores pessoais.
