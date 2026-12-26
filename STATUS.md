@@ -1,5 +1,7 @@
 # Diário de trabalho
 
+**Entrega atual — [Monitor da Steam](INTEGRACAO-STEAM.md).** Execute node bridge/monitor.mjs. GET /api/sessao funciona sem ARC. Manter o diagnóstico da Steam separado do catálogo simulado. O painel em bridge/ está disponível para referência. A integração visual em ui/ continua separada.
+
 > **Alvo obrigatório: Generation Zero original da Steam (GenerationZero_F.exe).** A versão de desenvolvimento e o F9 nativo dela ficam fora do produto. ARC é opcional e não foi detectado no teste com a Steam. Priorizar painel externo independente. Desativar controles sem integração comprovada. Simulação apenas para desenvolvimento, identificada como tal. Esta decisão substitui as propostas anteriores.
 
 ## 26/12/2026 — preparação e análise
@@ -34,3 +36,7 @@ Codex trabalha na branch feat/arc-bridge, em worktree separado. Escopo: bridge/,
 ## Teste pela Steam — alvo oficial
 
 Steam iniciou GenerationZero_F.exe com assinatura válida. Processo respondendo. Não havia ouvinte local do ARC na porta 8000 nas verificações. O primeiro diagnóstico Node excedeu o prazo de verificação. Após ampliar o prazo do PowerShell para 45 segundos, o diagnóstico retornou arc_indisponivel sem consultar HTTP. Os 11 testes automatizados passaram. Arquivos extras do pacote anterior ainda estavam no diretório. Falta confirmar em instalação limpa e em partida. Não há comprovação de controle do jogo normal pelo ARC.
+
+## Monitor local sem ARC
+
+14 testes passaram com node --test bridge/*.test.mjs. Os três novos testes verificam respostas do servidor com dados de teste, restrições de método e origem, rotas e tratamento de falhas. No Windows, o leitor real identificou o jogo aberto e depois fechado, a build 17040772, um perfil com .bac e ausência da pasta dropzone. No navegador, validado o estado fechado e corrigida a hora ausente para null. Não houve mudança em saves nem no diretório do jogo.
