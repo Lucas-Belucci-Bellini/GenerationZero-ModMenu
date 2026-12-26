@@ -1,5 +1,8 @@
 # Guia de colaboração
 
+**[Divisão de trabalho atual](MECANICAS-CLAUDE.md)** — Claude desenvolve as mecânicas. Codex integra, traduz e valida. A sessão de teste foi reiniciada e a janela estava minimizada. F5 ainda sem confirmação visual.
+
+
 **Entrega atual: [Aurora GZ](AURORA.md)** — Menu nativo F5 para partida solo, compilado e instalado. Validação de jogabilidade pendente. A versão externa e os testes descritos abaixo são históricos. Não executar os dois menus ao mesmo tempo.
 
 

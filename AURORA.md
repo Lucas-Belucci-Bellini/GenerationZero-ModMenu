@@ -1,5 +1,8 @@
 # Aurora GZ • menu nativo para modo solo
 
+**[Divisão de trabalho atual](MECANICAS-CLAUDE.md)** — Claude desenvolve as mecânicas. Codex integra, traduz e valida. A sessão de teste foi reiniciada e a janela estava minimizada. F5 ainda sem confirmação visual.
+
+
 ## Estado da entrega
 
 Adaptado do [Generation Zero Console Thingy 1.5.1](https://github.com/j4ceee/gz-console-thingy/tree/1.5.1), sob licença MIT. O projeto original fornece os controles da partida. A adaptação local altera navegação, categorias, atalhos, apresentação e parte dos textos em português. Alguns controles e textos de ajuda permanecem em inglês.
