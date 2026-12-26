@@ -4,12 +4,12 @@ Branch `feat/spawn`, em 26/12/2026. Situação por item:
 
 | Item | Situação |
 |---|---|
-| Correção da queda | Instalada. A sessão das 16h52 às 17h21 terminou normalmente, sem queda e sem aviso de travamento no log. Falta o teste dirigido do roteiro |
-| Entrega de itens na mochila | Funcionou em partida, com mais de 250 entregas aceitas no log. Falta confirmar o armazém e se os itens ficam depois de reabrir |
+| Correção da queda | Instalada. As sessões das 16h52 às 17h21 e das 17h26 às 20h04 terminaram normalmente, sem queda e sem aviso de travamento no log. Falta o teste dirigido do roteiro |
+| Entrega de itens na mochila | Funcionou em partida, com mais de 300 entregas aceitas no log. Falta confirmar o armazém e se os itens ficam depois de reabrir |
 | Categorias e filtro de qualidade dos itens | Corrigidos na versão instalada às 17h21. Falta validar em partida |
-| Qualidade das armas equipadas | Instalada às 17h21. Falta validar em partida |
-| Pontos de projetos | Instalados às 17h21. Falta validar em partida |
-| Spawn | Instalado. Ainda não validado em partida |
+| Qualidade das armas equipadas | Seis trocas aceitas pelo jogo na sessão das 17h26. Falta conferir dano, acessórios e se fica depois de reabrir |
+| Pontos de projetos | 94 ajustes aceitos pelo jogo na sessão das 17h26. Falta confirmar se ficam depois de reabrir |
+| Spawn | Instalado. Ainda não validado em partida. Ele não grava log, então depende de relato |
 
 Instalado às 16h39 com autorização do usuário e o jogo fechado, com as três mecânicas. SHA-256 `A69E6A4E9C81352F2B61768991C1BD1702DC2612CB4031FD1547A26415851695`. A DLL anterior (`BF108312…`) está em `build/entregas/anterior-20261226-163935`, na árvore do Claude, fora do Git.
 
