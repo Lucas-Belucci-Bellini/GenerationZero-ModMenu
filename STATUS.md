@@ -40,3 +40,7 @@ Steam iniciou GenerationZero_F.exe com assinatura válida. Processo respondendo.
 ## Monitor local sem ARC
 
 14 testes passaram com node --test bridge/*.test.mjs. Os três novos testes verificam respostas do servidor com dados de teste, restrições de método e origem, rotas e tratamento de falhas. No Windows, o leitor real identificou o jogo aberto e depois fechado, a build 17040772, um perfil com .bac e ausência da pasta dropzone. No navegador, validado o estado fechado e corrigida a hora ausente para null. Não houve mudança em saves nem no diretório do jogo.
+
+## Em andamento — Dropzone e painel durante a partida
+
+Codex em feat/arc-bridge. Claude pode manter ui/ independente. Separar recursos de janela (tempo real) de pacotes visuais (aplicação antes de abrir o jogo). Não inferir suporte a comandos pelo estado do processo.
