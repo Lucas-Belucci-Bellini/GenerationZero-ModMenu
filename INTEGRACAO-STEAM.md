@@ -1,5 +1,7 @@
 # Integração com a Steam sem ARC
 
+**[Painel durante o jogo e perfis Dropzone](DROPZONE.md)** — O painel Windows já oferece cronômetro e seis atalhos. A ferramenta de perfis aceita texturas de interface com o jogo fechado. Não foi confirmado o carregamento de uma textura real em partida.
+
 ## Executar
 
 Em Windows com Node 24, na raiz da branch feat/arc-bridge, execute `node bridge/monitor.mjs`. Abra o endereço impresso no terminal. A porta é dinâmica e o servidor escuta apenas em 127.0.0.1. Ctrl+C encerra o monitor. A página atualiza a cada 15 segundos enquanto visível. Não precisa de instalação de pacotes.

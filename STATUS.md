@@ -1,5 +1,7 @@
 # Diário de trabalho
 
+**[Painel durante o jogo e perfis Dropzone](DROPZONE.md)** — O painel Windows já oferece cronômetro e seis atalhos. A ferramenta de perfis aceita texturas de interface com o jogo fechado. Não foi confirmado o carregamento de uma textura real em partida.
+
 **Entrega atual — [Monitor da Steam](INTEGRACAO-STEAM.md).** Execute node bridge/monitor.mjs. GET /api/sessao funciona sem ARC. Manter o diagnóstico da Steam separado do catálogo simulado. O painel em bridge/ está disponível para referência. A integração visual em ui/ continua separada.
 
 > **Alvo obrigatório: Generation Zero original da Steam (GenerationZero_F.exe).** A versão de desenvolvimento e o F9 nativo dela ficam fora do produto. ARC é opcional e não foi detectado no teste com a Steam. Priorizar painel externo independente. Desativar controles sem integração comprovada. Simulação apenas para desenvolvimento, identificada como tal. Esta decisão substitui as propostas anteriores.
@@ -44,3 +46,7 @@ Steam iniciou GenerationZero_F.exe com assinatura válida. Processo respondendo.
 ## Em andamento — Dropzone e painel durante a partida
 
 Codex em feat/arc-bridge. Claude pode manter ui/ independente. Separar recursos de janela (tempo real) de pacotes visuais (aplicação antes de abrir o jogo). Não inferir suporte a comandos pelo estado do processo.
+
+## Resultado — sobreposição e perfis visuais
+
+Node executou 18 testes com sucesso, incluindo quatro de perfis em diretórios temporários. A amostra sintética só exercita o fluxo de arquivos. O teste interno de overlay.ps1 -Teste criou o formulário e verificou seis ações. Na execução com o jogo oficial, o formulário reportou Visible=True, registro de atalhos e foco preservado. Essas medições não confirmam que o compositor exibiu o painel durante uma partida. Nenhum pacote foi instalado ou ativado na pasta do jogo. A interface do Claude permanece em sua própria branch.
