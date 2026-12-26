@@ -1,13 +1,17 @@
 # Diário de trabalho
 
-**[Causa das quedas encontrada, itens e spawn](MECANICAS-STATUS.md)** · Entrega do Claude em 26/12/2026, na branch feat/spawn. O menu aberto retinha a pintura da janela e o vigia do jogo encerrava o processo após 10 segundos. Correção, itens e spawn instalados. Entrega de itens na mochila confirmada em partida. Troca de qualidade das armas equipadas e pontos de projetos aceitos pelo jogo na sessão das 17h26 às 20h04, que terminou sem queda. Falta confirmar se ficam depois de reabrir. README reescrito.
+**[Aurora GZ 1.0](RELEASE-1.0.md)** · 626 textos, correção do travamento e mecânicas integradas. Projeto em manutenção. Planos e resultados anteriores ficam como histórico.
 
-**[Teste em partida e diagnóstico atualizado](TESTE-PTBR.md)** · Versão PT-BR instalada. Falha em investigação. Resultados anteriores abaixo.
+O jogador confirmou em partida a persistência de itens, qualidade e pontos após salvar e reabrir, a entrega no armazém da base, a criação em quantidade, as formações, os grupos e os demais controles herdados.
+
+**[Causa das quedas encontrada, itens e spawn](MECANICAS-STATUS.md)** · Entrega do Claude em 26/12/2026, na branch feat/spawn. O menu aberto retinha a pintura da janela e o vigia do jogo encerrava o processo após 10 segundos. Correção, itens e spawn instalados. Entrega de itens na mochila confirmada em partida. Troca de qualidade das armas equipadas e pontos de projetos aceitos pelo jogo na sessão das 17h26 às 20h04, que terminou sem queda. Persistência confirmada pelo jogador. README reescrito.
+
+**[Teste em partida e diagnóstico atualizado](TESTE-PTBR.md)** · Versão PT-BR instalada. Correção de pintura integrada com os 626 textos. Resultados anteriores abaixo.
 
 **[Divisão de trabalho atual](MECANICAS-CLAUDE.md)** — Claude desenvolve as mecânicas. Codex integra, traduz e valida. F5 confirmado em partida na versão inicial.
 
 
-**Entrega atual: [Aurora GZ](AURORA.md)** — Menu nativo F5 para partida solo, compilado e instalado. Validação de jogabilidade pendente. A versão externa e os testes descritos abaixo são históricos. Não executar os dois menus ao mesmo tempo.
+**Entrega atual: [Aurora GZ](AURORA.md)** — Menu nativo F5 para partida solo, compilado e instalado. Validação em partida informada pelo jogador. A versão externa e os testes descritos abaixo são históricos. Não executar os dois menus ao mesmo tempo.
 
 
 **[Interface integrada e validação](PAINEL.md)** — A versão WebView2 conecta nove ações ao HUD externo, mostra a última gravação local e usa Ctrl + Alt + F5. O navegador comum permanece em simulação. Esta entrega substitui a separação anterior entre ui/ e o painel Windows.

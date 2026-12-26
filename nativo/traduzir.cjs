@@ -18,6 +18,7 @@ const edits = arquivos.map(file=>{
   const out = src.split('\n').map(line=>{
     if (/^\s*(#|\/\/)/.test(line)) return line
     if (file.endsWith('.h')) return line.replace(/^(\s*\{\s*")([^"]+)"/,(_,prefix,label)=>prefix+traduzir(label)+'"')
+      .replace(/, "([^"]+)"\}/,(_,hint)=>', "'+traduzir(hint)+'"}')
     return line.replace(/"((?:[^"\\]|\\.)*)"/g,(_,s)=>'"'+traduzir(s)+'"')
   }).join('\n')
   return [root+file,out]
