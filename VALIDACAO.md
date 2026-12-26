@@ -1,5 +1,7 @@
 # Validação da integração
 
+**[Teste em partida e diagnóstico atualizado](TESTE-PTBR.md)** · Versão PT-BR instalada. Falha em investigação. Resultados anteriores abaixo.
+
 **Entrega atual: [Aurora GZ](AURORA.md)** — Menu nativo F5 para partida solo, compilado e instalado. Validação de jogabilidade pendente. A versão externa e os testes descritos abaixo são históricos. Não executar os dois menus ao mesmo tempo.
 
 

@@ -1,6 +1,8 @@
 # Aurora GZ • menu nativo para modo solo
 
-**[Divisão de trabalho atual](MECANICAS-CLAUDE.md)** — Claude desenvolve as mecânicas. Codex integra, traduz e valida. A sessão de teste foi reiniciada e a janela estava minimizada. F5 ainda sem confirmação visual.
+**[Teste em partida e diagnóstico atualizado](TESTE-PTBR.md)** · Versão PT-BR instalada. Falha em investigação. Resultados anteriores abaixo.
+
+**[Divisão de trabalho atual](MECANICAS-CLAUDE.md)** — Claude desenvolve as mecânicas. Codex integra, traduz e valida. F5 confirmado em partida na versão inicial.
 
 
 ## Estado da entrega
