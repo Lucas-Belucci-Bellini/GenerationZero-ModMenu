@@ -1,5 +1,8 @@
 # Painel em jogo e perfis Dropzone
 
+**[Interface integrada e validação](PAINEL.md)** — A versão WebView2 conecta nove ações ao HUD externo, mostra a última gravação local e usa Ctrl + Alt + F5. O navegador comum permanece em simulação. Esta entrega substitui a separação anterior entre ui/ e o painel Windows.
+
+
 ## O que funciona hoje
 
 O painel externo de Windows acompanha a janela do GenerationZero_F.exe da biblioteca Steam. Funciona independentemente de ARC e Dropzone. Na raiz de feat/arc-bridge, inicie uma única instância com:

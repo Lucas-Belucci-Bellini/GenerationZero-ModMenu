@@ -1,5 +1,8 @@
 # Diário de trabalho
 
+**[Interface integrada e validação](PAINEL.md)** — A versão WebView2 conecta nove ações ao HUD externo, mostra a última gravação local e usa Ctrl + Alt + F5. O navegador comum permanece em simulação. Esta entrega substitui a separação anterior entre ui/ e o painel Windows.
+
+
 **[Painel durante o jogo e perfis Dropzone](DROPZONE.md)** — O painel Windows já oferece cronômetro e seis atalhos. A ferramenta de perfis aceita texturas de interface com o jogo fechado. Não foi confirmado o carregamento de uma textura real em partida.
 
 **Entrega atual — [Monitor da Steam](INTEGRACAO-STEAM.md).** Execute node bridge/monitor.mjs. GET /api/sessao funciona sem ARC. Manter o diagnóstico da Steam separado do catálogo simulado. O painel em bridge/ está disponível para referência. A integração visual em ui/ continua separada.
@@ -64,3 +67,4 @@ Codex em feat/arc-bridge. Claude pode manter ui/ independente. Separar recursos 
 
 Node executou 18 testes com sucesso, incluindo quatro de perfis em diretórios temporários. A amostra sintética só exercita o fluxo de arquivos. O teste interno de overlay.ps1 -Teste criou o formulário e verificou seis ações. Na execução com o jogo oficial, o formulário reportou Visible=True, registro de atalhos e foco preservado. Essas medições não confirmam que o compositor exibiu o painel durante uma partida. Nenhum pacote foi instalado ou ativado na pasta do jogo. A interface do Claude permanece em sua própria branch.
 Integração do painel nativo em andamento por Codex na feat/arc-bridge. A branch feat/ui-mock segue independente.
+Integração concluída em feat/arc-bridge. 32 testes Node e autoteste C# aprovados. O WebView2 carregou com o jogo aberto. Teste visual durante a partida pendente.

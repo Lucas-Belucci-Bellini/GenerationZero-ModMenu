@@ -1,4 +1,6 @@
 using System;
+using Microsoft.Web.WebView2.WinForms;
+using System.IO;
 using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
@@ -13,6 +15,80 @@ public sealed class GZOverlay : Form {
     protected override bool ShowWithoutActivation { get { return true; } }
     protected override CreateParams CreateParams {
         get { var c=base.CreateParams; c.ExStyle |= 0x080800A0; return c; }
+    }
+    public static string Pagina;
+    public static bool Inicio;
+    Form menu;
+    WebView2 web;
+    int contador;
+    string gravacao="Verificando save";
+    DateTime proximaLeitura=DateTime.MinValue;
+    void LerGravacao() {
+        if(DateTime.UtcNow<proximaLeitura) return;
+        proximaLeitura=DateTime.UtcNow.AddSeconds(5);
+        try {
+            string raiz=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"Avalanche Studios","GenerationZero","Saves");
+            DateTime ultima=DateTime.MinValue;
+            foreach(string dir in Directory.GetDirectories(raiz)) {
+                if(!System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(dir),"^[0-9]{17}$")) continue;
+                var arquivo=new FileInfo(Path.Combine(dir,"savegame"));
+                if(arquivo.Exists && arquivo.LastWriteTime>ultima) ultima=arquivo.LastWriteTime;
+            }
+            gravacao=ultima==DateTime.MinValue?"Sem save local":"Save local mais recente: "+ultima.ToString("dd/MM HH:mm:ss");
+        } catch(IOException) { gravacao="Save indisponível"; }
+          catch(UnauthorizedAccessException) { gravacao="Sem acesso ao save"; }
+    }
+    bool pronto, aberturaManual;
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr h);
+    [DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr h,int cmd);
+    void FecharMenu() {
+        Console.WriteLine("Retorno ao jogo"); aberturaManual=false; if(menu!=null) menu.Hide();
+        if(jogo!=null && !jogo.HasExited) { var h=jogo.MainWindowHandle; if(IsIconic(h)) ShowWindowAsync(h,9); SetForegroundWindow(h); }
+    }
+    async void AlternarMenu() {
+        if(menu!=null && menu.Visible) { FecharMenu(); return; }
+        if(menu!=null) { menu.Show(); ShowWindowAsync(menu.Handle,5); menu.Activate(); return; }
+        menu=new Form { Text="Generation Zero | Painel de mods", TopMost=true,
+            Size=new Size(1060,700), MinimumSize=new Size(650,460),
+            StartPosition=FormStartPosition.CenterScreen, BackColor=BackColor };
+        menu.VisibleChanged+=delegate { Console.WriteLine("Menu visivel: "+menu.Visible); };
+        menu.FormClosing+=(s,e)=>{ if(e.CloseReason==CloseReason.UserClosing) { e.Cancel=true; FecharMenu(); } };
+        web=new WebView2 { Dock=DockStyle.Fill };
+        web.CreationProperties=new CoreWebView2CreationProperties {
+            UserDataFolder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"GZMM","WebView2") };
+        menu.Controls.Add(web);
+        menu.Show(); menu.Activate();
+        try {
+            await web.EnsureCoreWebView2Async(null);
+            var core=web.CoreWebView2;
+            string url=new Uri(Pagina).AbsoluteUri;
+            core.Settings.AreDevToolsEnabled=false;
+            core.Settings.AreDefaultContextMenusEnabled=false;
+            core.NewWindowRequested+=(s,e)=>e.Handled=true;
+            core.NavigationStarting+=(s,e)=>{ if(e.Uri.Split('#')[0]!=url) e.Cancel=true; };
+            core.WebMessageReceived+=(s,e)=>{
+                if(e.Source.Split('#')[0]!=url) return;
+                string cmd;
+                try { cmd=e.TryGetWebMessageAsString(); } catch { return; }
+                if(cmd=="pronto") { pronto=true; Console.WriteLine("Interface Claude pronta: "+menu.Visible+" "+menu.Handle); }
+                else if(cmd=="voltar") FecharMenu();
+                else if(menu.Visible && jogo!=null && !jogo.HasExited) {
+                    int id;
+                    if(Int32.TryParse(cmd,out id) && ((id>=100 && id<=105)||id==98||id==97||id==96)) { Acao(id); Console.WriteLine("Acao HUD: "+id); }
+                }
+                Estado();
+            };
+            core.Navigate(url+"#inicio");
+        } catch(Exception ex) { Console.Error.WriteLine(ex.Message); menu.Dispose(); menu=null; pronto=false; }
+    }
+    void Estado() {
+        if(!pronto || menu==null || !menu.Visible) return;
+        web.CoreWebView2.PostWebMessageAsString(Texto(relogio.Elapsed)+"  |  "+
+            (relogio.IsRunning?"Em curso":"Pausado")+"  |  "+marca+"  |  Contador: "+contador+
+            "  |  HUD "+(aberto?"visível":"oculto")+"  |  "+(compacto?"compacto":"normal")+
+            "  |  "+new string[]{"Superior esquerdo","Superior direito","Inferior direito","Inferior esquerdo"}[canto]+
+            "  |  Opacidade: "+Math.Round(Opacity*100)+"%  |  "+gravacao);
     }
     readonly Stopwatch relogio = new Stopwatch();
     readonly Label titulo = new Label(), tempo = new Label(), info = new Label();
@@ -40,21 +116,25 @@ public sealed class GZOverlay : Form {
         Controls.Add(l);
     }
     void Liberar() {
-        if (registrado) for(int i=0;i<6;i++) UnregisterHotKey(Handle,100+i);
+        if (registrado) for(int i=-2;i<6;i++) UnregisterHotKey(Handle,100+i);
         registrado=false; Hide();
     }
     bool Atalhos() {
         if(registrado) return true;
-        for(int i=0;i<6;i++) {
+        for(int i=-2;i<6;i++) {
             if(RegisterHotKey(Handle,100+i,0x4003,(uint)(0x75+i))) continue;
-            for(int j=0;j<i;j++) UnregisterHotKey(Handle,100+j);
-            Console.Error.WriteLine("Conflito de atalhos Ctrl+Alt+F6 a F11.");
+            for(int j=-2;j<i;j++) UnregisterHotKey(Handle,100+j);
+            Console.Error.WriteLine("Conflito de atalhos Ctrl+Alt+F4 a F11.");
             Application.ExitThread(); return false;
         }
         registrado=true; return true;
     }
     void Acao(int id) {
         switch(id) {
+            case 96: Opacity=Opacity>.6?Opacity-.15:.92; break;
+            case 97: contador=0; break;
+            case 98: contador++; break;
+            case 99: AlternarMenu(); break;
             case 100: aberto=!aberto; break;
             case 101: if(relogio.IsRunning) relogio.Stop(); else relogio.Start(); break;
             case 102: marca="Marca  " + Texto(relogio.Elapsed); break;
@@ -65,7 +145,7 @@ public sealed class GZOverlay : Form {
     }
     protected override void WndProc(ref Message m) {
         if(m.Msg==0x312 && registrado && jogo!=null && !jogo.HasExited &&
-            GetForegroundWindow()==jogo.MainWindowHandle) Acao(m.WParam.ToInt32());
+            (GetForegroundWindow()==jogo.MainWindowHandle || (menu!=null && GetForegroundWindow()==menu.Handle))) Acao(m.WParam.ToInt32());
         base.WndProc(ref m);
     }
     static string Texto(TimeSpan t) {
@@ -81,37 +161,48 @@ public sealed class GZOverlay : Form {
             }
             if(jogo==null) return;
         }
+        LerGravacao();
         jogo.Refresh();
         if(jogo.HasExited) { Liberar(); Application.ExitThread(); return; }
         IntPtr h=jogo.MainWindowHandle;
         Rectangle r; Point p0=Point.Empty;
-        if(h==IntPtr.Zero || h!=GetForegroundWindow() || !GetClientRect(h,out r) ||
+        if(Inicio && h!=IntPtr.Zero) { Inicio=false; aberturaManual=true; AlternarMenu(); }
+        bool naTela=menu!=null && menu.Visible && menu.Handle==GetForegroundWindow();
+
+        if(!aberturaManual && menu!=null && menu.Visible && !naTela) menu.Hide();
+        Estado();
+        if(naTela && !registrado) Atalhos();
+        if(naTela) { Hide(); return; }
+        if(aberturaManual && menu!=null && menu.Visible) { Liberar(); return; }
+        if(h==IntPtr.Zero || (!naTela && h!=GetForegroundWindow()) || !GetClientRect(h,out r) ||
             !ClientToScreen(h,ref p0) || r.Width<360 || r.Height<240) { Liberar(); return; }
         if(!Atalhos()) return;
         if(!aberto) { Hide(); return; }
-        ClientSize=new Size(318,compacto?84:188);
+        ClientSize=new Size(318,compacto?84:210);
         Location=new Point(p0.X+((canto==1||canto==2)?r.Width-Width-16:16),
                            p0.Y+(canto>=2?r.Height-Height-16:16));
         titulo.Text="GZ   /   SESSÃO   " + Texto(DateTime.Now-jogo.StartTime);
         tempo.Text=Texto(relogio.Elapsed)+(relogio.IsRunning?"   •":"   ‖");
-        info.Text=marca+"\nCtrl + Alt    F6  Mostrar/ocultar    F7  Iniciar/pausar\nF8  Marcar      F9  Zerar      F10  Mudar canto\nF11  Alternar tamanho";
+        info.Text=marca+"    •    Contador: "+contador+"\nCtrl + Alt    F6  Mostrar/ocultar    F7  Iniciar/pausar\nF8  Marcar      F9  Zerar      F10  Mudar canto\nF11  Tamanho    F5  Menu    F4  Contar\n"+gravacao;
         if(!Visible) { Show(); Console.WriteLine("Painel visivel: "+Visible+"; atalhos: "+registrado+"; foco mantido: "+(GetForegroundWindow()==h)); }
     }
     public static void Executar(string exe) {
         using(var f=new GZOverlay(exe)) {
             Console.WriteLine("Aguardando GenerationZero_F em primeiro plano. Ctrl+C encerra.");
             try { f.pulso.Start(); Application.Run(); }
-            finally { f.Liberar(); f.pulso.Dispose(); if(f.jogo!=null) f.jogo.Dispose(); }
+            finally { f.Liberar(); if(f.menu!=null) f.menu.Dispose(); f.pulso.Dispose(); if(f.jogo!=null) f.jogo.Dispose(); }
         }
     }
     public static void Testar() {
         using(var f=new GZOverlay("")) {
+            f.LerGravacao(); Console.WriteLine(f.gravacao);
+            f.Acao(98); f.Acao(96); if(f.contador!=1 || f.Opacity>=.9) throw new Exception(); f.Acao(97); if(f.contador!=0) throw new Exception();
             f.Acao(101); f.Acao(102); f.Acao(104); f.Acao(105); f.Acao(100);
             if(!f.relogio.IsRunning || f.aberto || f.canto!=1 || !f.compacto || !f.marca.StartsWith("Marca")) throw new Exception();
             f.Acao(103);
             if(f.relogio.IsRunning || f.relogio.ElapsedTicks!=0) throw new Exception();
             f.pulso.Dispose();
-            Console.WriteLine("OK: formulario, cronometro e seis acoes");
+            Console.WriteLine("OK: formulario, cronometro e nove acoes");
         }
     }
 }

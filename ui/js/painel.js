@@ -193,6 +193,7 @@
 
     function disponibilidade(item) {
       if (item.ausente) return 'Não apareceu na última consulta.'
+      if (provedor.executar) return 'Controle local do painel Windows.'
       return simulado ? 'Fictícia. Serve só para testar a tela.' : 'Apareceu na última consulta. O funcionamento não foi testado.'
     }
 
@@ -229,6 +230,9 @@
           marcado ? 'Remover dos favoritos' : 'Adicionar aos favoritos'
         )
       )
+      if (!item.ausente && provedor.executar) {
+        $('detalhes').append(el('button', { type:'button', class:'botao principal', aoClicar:()=>provedor.executar(item.nome) }, 'Executar no painel'))
+      }
     }
 
     // ---- Ações
@@ -454,6 +458,43 @@
   }
 
   // Ponto de troca: a integração passa aqui o provedor de bridge/ com simulado: false.
+  if (raiz.chrome?.webview) {
+    const canal = raiz.chrome.webview
+    const acoes = [
+      [101,'Iniciar ou pausar','Cronômetro independente da pausa do jogo.','F7'],
+      [102,'Marcar tempo','Guarda a leitura atual do cronômetro.','F8'],
+      [103,'Zerar tempo','Apaga a marca e zera o cronômetro.','F9'],
+      [98,'Contar item','Acrescenta uma unidade ao contador manual da sessão.','F4'],
+      [97,'Zerar contador','Limpa a contagem manual.'],
+      [100,'Exibir ou ocultar HUD','Alterna a visibilidade do painel externo.','F6'],
+      [104,'Mudar canto','Move o painel para o próximo canto.','F10'],
+      [105,'Modo compacto','Alterna entre os dois tamanhos do painel.','F11'],
+      [96,'Mudar opacidade','Alterna a transparência do painel externo.']
+    ]
+    const enviar = id => canal.postMessage(String(id))
+    const provedor = {
+      async listarCatalogo() {
+        return { estado:'conectado', funcoes:acoes.map(([,nome])=>({nome,parametros:[]})), variaveis:[] }
+      },
+      executar(nome) {
+        const acao=acoes.find(a=>a[1]===nome)
+        if (acao) enviar(acao[0])
+      }
+    }
+    ESTADOS.conectado.titulo = 'Painel da sessão'
+    ESTADOS.conectado.texto = 'Ctrl + Alt + F5 volta ao jogo. Os controles atuam no HUD externo. A partida não é pausada.'
+    const status = el('p',{class:'abertura'},'Aguardando painel…')
+    const grupo = el('div',{class:'acoes-sessao'})
+    for (const [id,nome,descricao,tecla] of acoes) {
+      grupo.append(el('button',{type:'button',class:'botao',title:descricao,aoClicar:()=>enviar(id)},nome+(tecla?' · '+tecla:'')))
+    }
+    $('texto-inicio').after(status,grupo,el('p',{},'Atalhos com Ctrl + Alt. O contador é manual e não lê o inventário.'))
+    document.querySelector('.conexao').append(el('button',{type:'button',class:'botao principal',aoClicar:()=>enviar('voltar')},'Voltar ao jogo'))
+    canal.addEventListener('message',e=>{status.textContent=e.data})
+    iniciar({provedor,simulado:false,nomeSessao:'Generation Zero · Steam · HUD local',descricoes:Object.fromEntries(acoes.map(([,n,d])=>[n,d]))})
+    enviar('pronto')
+    return
+  }
   iniciar({
     provedor: GZMM.criarProvedorSimulado(),
     simulado: true,

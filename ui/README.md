@@ -1,5 +1,8 @@
 # Painel em português
 
+**[Interface integrada e validação](../PAINEL.md)** — A versão WebView2 conecta nove ações ao HUD externo, mostra a última gravação local e usa Ctrl + Alt + F5. O navegador comum permanece em simulação. Esta entrega substitui a separação anterior entre ui/ e o painel Windows.
+
+
 Tela do menu de mods para o Generation Zero da Steam, por enquanto com dados fictícios. Não se comunica com o jogo, não lê saves e funciona sem internet.
 
 ## Abrir
