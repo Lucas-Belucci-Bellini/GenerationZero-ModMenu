@@ -25,3 +25,7 @@
 | Comercial | Disponibilidade do serviço | A determinar | Pendente | Não testado |
 
 Antes de experimentar mudanças persistentes, usar um perfil descartável e validar a restauração de um backup com o jogo fechado. O perfil atual do mod recebeu uma cópia do progresso real.
+
+## Execução do adaptador
+
+Node 24.22.1, Windows. Os dez testes de bridge/arc.test.mjs passaram com respostas simuladas. Cobrem destino, método, normalização, listas vazias, HTTP parcial, descarte de itens, HTML, estruturas inválidas, prazo e reconexão. O script verificar.ps1 foi testado sem serviço na porta 8000 e parou antes das consultas. A validação com sessão real permanece pendente. Veja [instruções](bridge/README.md).

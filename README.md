@@ -25,3 +25,4 @@ Mantenha a instalação do jogo, pacotes de terceiros, saves e credenciais fora 
 - [Funcionalidades propostas](ROADMAP.md)
 - [Plano de testes](VALIDACAO.md)
 - [Guia para Claude](CLAUDE.md)
+- [Adaptador ARC e testes](bridge/README.md)

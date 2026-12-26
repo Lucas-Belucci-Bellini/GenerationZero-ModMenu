@@ -14,11 +14,17 @@
 |---|---|---|
 | Análise estática e documentação inicial | Codex | Concluída |
 | Painel com dados simulados | Claude | Disponível |
-| Adaptador de leitura e testes de contrato | Codex | Disponível |
+| Adaptador de leitura e testes de contrato | Codex | Implementado e testado offline |
 | Teste em sessão real | A combinar | Depende do jogo aberto |
 
 Ao iniciar uma tarefa, registrar responsável, branch e arquivos envolvidos. Ao terminar, acrescentar evidências, testes pendentes e próximo passo. Não registrar identificadores pessoais.
 
-## Integração ARC — em andamento
+## Integração ARC — primeira entrega
 
 Codex trabalha na branch feat/arc-bridge, em worktree separado. Escopo: bridge/, testes offline e documentação. O contrato listarCatalogo() de CLAUDE.md permanece válido. O jogo está fechado nesta etapa.
+
+### Resultado
+
+- [Adaptador e instruções](bridge/README.md) disponíveis em feat/arc-bridge. Contrato listarCatalogo() implementado com diagnóstico por lista. Nenhuma edição em ui/.
+- 10 testes offline passaram. O diagnóstico Windows detectou a ausência de serviço e não enviou consultas.
+- Próximo passo: validar os campos com o jogo aberto e conferir se a interface consegue consultar o ARC pelo navegador. O teste de posição segue pendente.
