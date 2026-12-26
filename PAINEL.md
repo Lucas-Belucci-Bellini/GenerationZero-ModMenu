@@ -1,5 +1,8 @@
 # Painel integrado à sessão Steam
 
+**Entrega atual: [Aurora GZ](AURORA.md)** — Menu nativo F5 para partida solo, compilado e instalado. Validação de jogabilidade pendente. A versão externa e os testes descritos abaixo são históricos. Não executar os dois menus ao mesmo tempo.
+
+
 A branch feat/arc-bridge incorporou a interface de feat/ui-mock no commit 9b81771 da interface. A cópia de trabalho do Claude continua separada. Para acompanhar sem trocar de branch, execute git fetch origin e git show origin/feat/arc-bridge:PAINEL.md.
 
 ## Uso

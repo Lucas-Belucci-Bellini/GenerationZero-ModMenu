@@ -1,4 +1,4 @@
-param([switch]$Teste,[switch]$Abrir)
+param([switch]$Teste,[switch]$Abrir,[switch]$Lateral)
 . "$PSScriptRoot\instalacao.ps1"
 $dir = Join-Path $PSScriptRoot '..\build'
 $v = '1.0.4443.33'
@@ -21,8 +21,21 @@ foreach($tipo in 'Core','WinForms') {
     [void][Reflection.Assembly]::LoadFrom($dll)
     $refs += $dll
 }
-Add-Type -Path "$PSScriptRoot\Overlay.cs" -ReferencedAssemblies $refs
-if ($Teste) { [GZOverlay]::Testar(); return }
+$audio = Join-Path $dir 'naudio-1.10.0'
+if (!(Test-Path "$audio\lib\net35\NAudio.dll")) {
+    $pacote = Join-Path $dir 'naudio.zip'
+    if (!(Test-Path $pacote)) {
+        Invoke-WebRequest -UseBasicParsing 'https://api.nuget.org/v3-flatcontainer/naudio/1.10.0/naudio.1.10.0.nupkg' -OutFile $pacote
+    }
+    if ((Get-FileHash $pacote).Hash -ne 'E4A80EED41DAD794695F9C114432DE4667D20BDFA80825AA94D159708CF29217') { throw 'Pacote NAudio divergente' }
+    Expand-Archive -LiteralPath $pacote -DestinationPath $audio -Force
+}
+$dll=(Resolve-Path "$audio\lib\net35\NAudio.dll").Path
+[void][Reflection.Assembly]::LoadFrom($dll)
+$refs += $dll
+Add-Type -Path "$PSScriptRoot\Overlay.cs","$PSScriptRoot\Lateral.cs" -ReferencedAssemblies $refs
+if ($Teste) { [GZOverlay]::Testar($exe); return }
 [GZOverlay]::Pagina = (Resolve-Path "$PSScriptRoot\..\ui\index.html").Path
+[GZOverlay]::InicioLateral = $Lateral.IsPresent
 [GZOverlay]::Inicio = $Abrir.IsPresent
 [GZOverlay]::Executar($exe)

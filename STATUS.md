@@ -1,5 +1,8 @@
 # Diário de trabalho
 
+**Entrega atual: [Aurora GZ](AURORA.md)** — Menu nativo F5 para partida solo, compilado e instalado. Validação de jogabilidade pendente. A versão externa e os testes descritos abaixo são históricos. Não executar os dois menus ao mesmo tempo.
+
+
 **[Interface integrada e validação](PAINEL.md)** — A versão WebView2 conecta nove ações ao HUD externo, mostra a última gravação local e usa Ctrl + Alt + F5. O navegador comum permanece em simulação. Esta entrega substitui a separação anterior entre ui/ e o painel Windows.
 
 
@@ -69,3 +72,7 @@ Node executou 18 testes com sucesso, incluindo quatro de perfis em diretórios t
 Integração do painel nativo em andamento por Codex na feat/arc-bridge. A branch feat/ui-mock segue independente.
 Integração concluída em feat/arc-bridge. 32 testes Node e autoteste C# aprovados. O WebView2 carregou com o jogo aberto. Teste visual durante a partida pendente.
 Em andamento em feat/arc-bridge: menu lateral F5, navegação por teclado e mixer por processo. Manter Ctrl+Alt+F5 para a interface completa.
+
+### Após reiniciar
+
+O processo GenerationZero_F.exe reaberto carregou a DLL da pasta do jogo. O arquivo GZConsoleThingy.ini foi criado com ToggleUIKey=116 (F5) e FreeCamKey=112 (F1). A aplicação respondeu à verificação. Não houve comando para alterar o progresso ou o mundo. Abertura do menu em partida e efeitos das categorias ainda precisam de confirmação.

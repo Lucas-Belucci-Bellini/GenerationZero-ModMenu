@@ -1,5 +1,8 @@
 # Validação da integração
 
+**Entrega atual: [Aurora GZ](AURORA.md)** — Menu nativo F5 para partida solo, compilado e instalado. Validação de jogabilidade pendente. A versão externa e os testes descritos abaixo são históricos. Não executar os dois menus ao mesmo tempo.
+
+
 **[Interface integrada e validação](PAINEL.md)** — A versão WebView2 conecta nove ações ao HUD externo, mostra a última gravação local e usa Ctrl + Alt + F5. O navegador comum permanece em simulação. Esta entrega substitui a separação anterior entre ui/ e o painel Windows.
 
 
@@ -50,3 +53,7 @@ Steam iniciou GenerationZero_F.exe com assinatura válida. Processo respondendo.
 ## Resultado — sobreposição e perfis visuais
 
 Node executou 18 testes com sucesso, incluindo quatro de perfis em diretórios temporários. A amostra sintética só exercita o fluxo de arquivos. O teste interno de overlay.ps1 -Teste criou o formulário e verificou seis ações. Na execução com o jogo oficial, o formulário reportou Visible=True, registro de atalhos e foco preservado. Essas medições não confirmam que o compositor exibiu o painel durante uma partida. Nenhum pacote foi instalado ou ativado na pasta do jogo. A interface do Claude permanece em sua própria branch.
+
+### Após reiniciar
+
+O processo GenerationZero_F.exe reaberto carregou a DLL da pasta do jogo. O arquivo GZConsoleThingy.ini foi criado com ToggleUIKey=116 (F5) e FreeCamKey=112 (F1). A aplicação respondeu à verificação. Não houve comando para alterar o progresso ou o mundo. Abertura do menu em partida e efeitos das categorias ainda precisam de confirmação.

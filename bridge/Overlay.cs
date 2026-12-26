@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
 
-public sealed class GZOverlay : Form {
+public sealed partial class GZOverlay : Form {
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr h,int id,uint mod,uint key);
     [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr h,int id);
@@ -17,7 +17,7 @@ public sealed class GZOverlay : Form {
         get { var c=base.CreateParams; c.ExStyle |= 0x080800A0; return c; }
     }
     public static string Pagina;
-    public static bool Inicio;
+    public static bool Inicio, InicioLateral;
     Form menu;
     WebView2 web;
     int contador;
@@ -95,11 +95,11 @@ public sealed class GZOverlay : Form {
     readonly Timer pulso = new Timer();
     readonly string caminho;
     Process jogo;
-    bool aberto=true, compacto=false, registrado=false;
+    bool aberto=false, compacto=false, registrado=false;
     int canto=0;
     string marca="Sem marca";
     GZOverlay(string exe) {
-        caminho=exe;
+        caminho=exe; DoubleBuffered=true;
         FormBorderStyle=FormBorderStyle.None;
         ShowInTaskbar=false; TopMost=true; StartPosition=FormStartPosition.Manual;
         BackColor=Color.FromArgb(19,25,30); Opacity=.92;
@@ -107,7 +107,7 @@ public sealed class GZOverlay : Form {
         Configurar(titulo,12,14,Color.FromArgb(255,179,89),true);
         Configurar(tempo,43,24,Color.White,true);
         Configurar(info,90,13,Color.Gainsboro,false);
-        pulso.Interval=300;
+        pulso.Interval=175;
         pulso.Tick+=delegate { Atualizar(); };
     }
     void Configurar(Label l,int y,int tamanho,Color cor,bool negrito) {
@@ -116,6 +116,7 @@ public sealed class GZOverlay : Form {
         Controls.Add(l);
     }
     void Liberar() {
+        SoltarTeclas();
         if (registrado) for(int i=-2;i<6;i++) UnregisterHotKey(Handle,100+i);
         registrado=false; Hide();
     }
@@ -134,7 +135,7 @@ public sealed class GZOverlay : Form {
             case 96: Opacity=Opacity>.6?Opacity-.15:.92; break;
             case 97: contador=0; break;
             case 98: contador++; break;
-            case 99: AlternarMenu(); break;
+            case 99: SoltarTeclas(); AlternarMenu(); break;
             case 100: aberto=!aberto; break;
             case 101: if(relogio.IsRunning) relogio.Stop(); else relogio.Start(); break;
             case 102: marca="Marca  " + Texto(relogio.Elapsed); break;
@@ -145,7 +146,10 @@ public sealed class GZOverlay : Form {
     }
     protected override void WndProc(ref Message m) {
         if(m.Msg==0x312 && registrado && jogo!=null && !jogo.HasExited &&
-            (GetForegroundWindow()==jogo.MainWindowHandle || (menu!=null && GetForegroundWindow()==menu.Handle))) Acao(m.WParam.ToInt32());
+            (GetForegroundWindow()==jogo.MainWindowHandle || (menu!=null && GetForegroundWindow()==menu.Handle))) {
+            int id=m.WParam.ToInt32();
+            if(id>=200) { Navegar(id); Invalidate(); } else Acao(id);
+        }
         base.WndProc(ref m);
     }
     static string Texto(TimeSpan t) {
@@ -171,12 +175,23 @@ public sealed class GZOverlay : Form {
 
         if(!aberturaManual && menu!=null && menu.Visible && !naTela) menu.Hide();
         Estado();
+        if(naTela && f5) SoltarTeclas();
         if(naTela && !registrado) Atalhos();
         if(naTela) { Hide(); return; }
         if(aberturaManual && menu!=null && menu.Visible) { Liberar(); return; }
         if(h==IntPtr.Zero || (!naTela && h!=GetForegroundWindow()) || !GetClientRect(h,out r) ||
             !ClientToScreen(h,ref p0) || r.Width<360 || r.Height<240) { Liberar(); return; }
         if(!Atalhos()) return;
+        bool antes=f5; RegistrarF5();
+        if(!antes && f5) Console.WriteLine("F5 ativo no jogo");
+        if(InicioLateral && f5) { InicioLateral=false; AbrirLateral(); }
+        if(lateral) {
+            if(pagina==1 && DateTime.UtcNow>=proximoAudio) Audio(0,false);
+            ClientSize=new Size(356,156+35*itens[pagina].Length);
+            Location=new Point(p0.X+18,p0.Y+Math.Max(0,Math.Min(60,r.Height-Height)));
+            if(!Visible) { Show(); Console.WriteLine("Menu lateral: "+Visible+"; foco no jogo: "+(GetForegroundWindow()==h)); }
+            Invalidate(); return;
+        }
         if(!aberto) { Hide(); return; }
         ClientSize=new Size(318,compacto?84:210);
         Location=new Point(p0.X+((canto==1||canto==2)?r.Width-Width-16:16),
@@ -193,12 +208,15 @@ public sealed class GZOverlay : Form {
             finally { f.Liberar(); if(f.menu!=null) f.menu.Dispose(); f.pulso.Dispose(); if(f.jogo!=null) f.jogo.Dispose(); }
         }
     }
-    public static void Testar() {
+    public static void Testar(string exe) {
         using(var f=new GZOverlay("")) {
-            f.LerGravacao(); Console.WriteLine(f.gravacao);
+            foreach(var p in Process.GetProcessesByName("GenerationZero_F")) {
+                if(String.Equals(p.MainModule.FileName,exe,StringComparison.OrdinalIgnoreCase)) f.jogo=p; else p.Dispose();
+            }
+            TestarLateral(f); if(f.jogo!=null) f.jogo.Dispose(); f.LerGravacao(); Console.WriteLine(f.gravacao);
             f.Acao(98); f.Acao(96); if(f.contador!=1 || f.Opacity>=.9) throw new Exception(); f.Acao(97); if(f.contador!=0) throw new Exception();
             f.Acao(101); f.Acao(102); f.Acao(104); f.Acao(105); f.Acao(100);
-            if(!f.relogio.IsRunning || f.aberto || f.canto!=1 || !f.compacto || !f.marca.StartsWith("Marca")) throw new Exception();
+            if(!f.relogio.IsRunning || !f.aberto || f.canto!=1 || !f.compacto || !f.marca.StartsWith("Marca")) throw new Exception();
             f.Acao(103);
             if(f.relogio.IsRunning || f.relogio.ElapsedTicks!=0) throw new Exception();
             f.pulso.Dispose();
