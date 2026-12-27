@@ -4,11 +4,13 @@
   <img src="docs/aurora-gz.svg" alt="Aurora GZ showing the in-game menu pages in Brazilian Portuguese" width="100%">
 </p>
 
-# Aurora GZ 1.0
+# Aurora GZ 1.1
 
-[**Download Aurora GZ 1.0 for Windows x64**](https://github.com/Lucas-Belucci-Bellini/GenerationZero-ModMenu/releases/download/v1.0/Aurora-GZ-v1.0-win64.zip) · [Release notes in Portuguese](RELEASE-1.0.md)
+[**Download Aurora GZ 1.1 for Windows x64**](https://github.com/Lucas-Belucci-Bellini/GenerationZero-ModMenu/releases/download/v1.1/Aurora-GZ-v1.1-win64.zip) · [Release notes](RELEASE-1.1.md)
 
-Aurora GZ is an in-game mod menu for the **Steam version of Generation Zero**. Press **F5** in a solo game to open it. The interface is in **Brazilian Portuguese**. This guide pairs the labels you'll see on screen with their English meanings.
+Aurora GZ is an in-game mod menu for the **Steam version of Generation Zero**. Press **F5** in a solo game to open it. The menu starts in Brazilian Portuguese.
+
+**Switch to English** → Press **F5 → Configurações → Idioma / Language → English**. To switch back, use **Settings → Idioma / Language → Português (Brasil)**. Your choice is saved automatically. Names supplied by the game follow its own language settings.
 
 [Installation](#installation) · [Controls](#controls) · [Menu guide](#menu-guide) · [Items](#items) · [Save backups](#save-backups) · [Test results](#test-results) · [Build from source](#build-from-source)
 
@@ -18,7 +20,7 @@ Aurora GZ is an in-game mod menu for the **Steam version of Generation Zero**. P
 ## Installation
 
 1. Close Generation Zero. Copy your entire `Documents\Avalanche Studios\GenerationZero\Saves` folder somewhere safe. If OneDrive manages your Documents folder, look there.
-2. Download [Aurora-GZ-v1.0-win64.zip](https://github.com/Lucas-Belucci-Bellini/GenerationZero-ModMenu/releases/download/v1.0/Aurora-GZ-v1.0-win64.zip) and extract it. The separate **Source code** archives on GitHub are for developers.
+2. Download [Aurora-GZ-v1.1-win64.zip](https://github.com/Lucas-Belucci-Bellini/GenerationZero-ModMenu/releases/download/v1.1/Aurora-GZ-v1.1-win64.zip) and extract it. The separate **Source code** archives on GitHub are for developers.
 3. In your Steam Library, right-click **Generation Zero** and select **Manage → Browse local files**.
 4. Find `GenerationZero_F.exe`. If that folder already contains `xinput9_1_0.dll`, back up the existing DLL outside the game folder. Copy only `xinput9_1_0.dll` from the extracted ZIP into the folder beside the executable. Keep the original executable.
 5. Launch the game through Steam and enter a solo session. Once your character loads, press **F5**.
@@ -51,7 +53,7 @@ To change the function keys, open **Configurações** (Settings) → **Atalhos**
 | **Veículos** | Vehicles | Adjust fuel, speed and vehicle invulnerability. Spawn vehicles, devices, structures and characters |
 | **Máquinas** | Machines | Search without accents, choose a count or formation, spawn preset groups, guarantee successful hacks or take remote control |
 | **Itens** | Items | Send items to your backpack or storage, change equipped gear quality and adjust schematic points |
-| **Configurações** | Settings | Rebind keys, change font size or enable faster startup |
+| **Configurações** | Settings | Change language, rebind keys, change font size or enable faster startup |
 
 ### God mode
 
@@ -95,7 +97,7 @@ Before the first change on the **Itens** page in each session, Aurora copies you
 
 ## Test results
 
-Steam version, December 26, 2026
+Version 1.1 passed a standalone Dear ImGui test for switching and reloading both languages. Live gameplay testing is pending. The table below covers version 1.0 on Steam.
 
 | Feature | Result |
 |---|---|
@@ -124,6 +126,7 @@ node nativo/traduzir.cjs
 node mecanicas/estabilidade/aplicar.cjs
 node mecanicas/itens/aplicar.cjs
 node mecanicas/spawn/aplicar.cjs
+node nativo/bilingue.cjs
 cmake -S build/console -B build/native -G "Visual Studio 17 2022" -A x64
 cmake --build build/native --config Release --target xinput9_1_0
 ```
@@ -132,7 +135,7 @@ The compiled DLL is in `build/native/out/Release/Release`. The [test instruction
 
 ## Maintenance and project layout
 
-Version 1.0 is in maintenance. The current priority is fixing bugs.
+Version 1.1 is in maintenance. The current priority is fixing bugs.
 
 | Folder | Contents |
 |---|---|

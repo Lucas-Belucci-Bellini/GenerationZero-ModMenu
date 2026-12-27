@@ -1,5 +1,7 @@
 # Guia de colaboração
 
+**[Aurora 1.1](RELEASE-1.1.md)** · Seletor em Configurações → Idioma / Language. Padrão pt-BR, opção en. Aplique nativo/bilingue.cjs após as mecânicas. Teste isolado de troca e persistência aprovado. Falta validar em partida. Registros anteriores abaixo.
+
 **[Aurora GZ 1.0](RELEASE-1.0.md)** · 626 textos, correção do travamento e mecânicas integradas. Projeto em manutenção. Planos e resultados anteriores ficam como histórico.
 
 **[Teste em partida e diagnóstico atualizado](TESTE-PTBR.md)** · Versão PT-BR instalada. Correção de pintura integrada na versão 1.0. Resultados anteriores abaixo.

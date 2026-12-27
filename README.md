@@ -4,11 +4,13 @@
   <img src="docs/aurora-gz.svg" alt="Aurora GZ, menu de mods para Generation Zero em português, com uma ilustração da lista de páginas do menu" width="100%">
 </p>
 
-# Aurora GZ 1.0
+# Aurora GZ 1.1
 
-[**Baixar Aurora GZ 1.0 para Windows x64**](https://github.com/Lucas-Belucci-Bellini/GenerationZero-ModMenu/releases/download/v1.0/Aurora-GZ-v1.0-win64.zip) · [Notas da versão](RELEASE-1.0.md)
+[**Baixar Aurora GZ 1.1 para Windows x64**](https://github.com/Lucas-Belucci-Bellini/GenerationZero-ModMenu/releases/download/v1.1/Aurora-GZ-v1.1-win64.zip) · [Notas da versão](RELEASE-1.1.md)
 
-Menu de mods em português para o **Generation Zero** da Steam. Aperte **F5** durante a partida e mude as regras: vida infinita, itens de fim de jogo na mochila, clima sob controle e um Tanque com escolta na sua frente, se for isso que você quer.
+Menu de mods em português e inglês para o **Generation Zero** da Steam. Aperte **F5** durante a partida e mude as regras: vida infinita, itens de fim de jogo na mochila, clima sob controle e um Tanque com escolta na sua frente, se for isso que você quer.
+
+**Trocar idioma** → **F5 → Configurações → Idioma / Language → English**. Para voltar, use **Settings → Idioma / Language → Português (Brasil)**. A escolha é salva automaticamente. Textos fornecidos pelo jogo seguem o idioma dele.
 
 **[Modo deus](#modo-deus)** · **[Caos](#caos)** · **[Páginas](#o-que-tem-em-cada-página)** · **[Atalhos](#atalhos)** · **[Instalar](#instalar)** · **[O que já foi testado](#o-que-já-foi-testado)** · **[Compilar](#compilar)**
 
@@ -53,7 +55,7 @@ Exagerou? Na criação de máquinas e na entrega de itens, **Cancelar** interrom
 | **Veículos** | Combustível, velocidade, invulnerabilidade e criação de veículos, dispositivos, construções e personagens |
 | **Máquinas** | Criação com quantidade e formação, busca sem acentos, grupos prontos, invasão garantida e controle remoto |
 | **Itens** | Entrega de itens, qualidade das armas equipadas e pontos de projetos |
-| **Configurações** | Teclas, tamanho da fonte e inicialização rápida |
+| **Configurações** | Idioma, teclas, tamanho da fonte e inicialização rápida |
 
 <details>
 <summary><strong>Itens: como funciona</strong></summary>
@@ -81,7 +83,7 @@ Todas as teclas de função podem ser trocadas em **Configurações**.
 
 ## Instalar
 
-Baixe e extraia o ZIP da versão 1.0. Use a DLL incluída.
+Baixe e extraia o ZIP da versão 1.1. Use a DLL incluída.
 
 1. Feche o jogo.
 2. Copie a pasta `Documentos\Avalanche Studios\GenerationZero\Saves` para um lugar seguro.
@@ -99,7 +101,7 @@ Baixe e extraia o ZIP da versão 1.0. Use a DLL incluída.
 
 ## O que já foi testado
 
-Situação em 26/12/2026, na versão da Steam:
+Na versão 1.1, a troca nos dois sentidos e a leitura do INI foram testadas no Dear ImGui fora do jogo. A validação em partida ainda está pendente. A tabela registra os testes da versão 1.0 na Steam.
 
 | Recurso | Situação |
 |---|---|
@@ -131,6 +133,7 @@ node nativo/traduzir.cjs
 node mecanicas/estabilidade/aplicar.cjs
 node mecanicas/itens/aplicar.cjs
 node mecanicas/spawn/aplicar.cjs
+node nativo/bilingue.cjs
 cmake -S build/console -B build/native -G "Visual Studio 17 2022" -A x64
 cmake --build build/native --config Release --target xinput9_1_0
 ```
@@ -141,7 +144,7 @@ Para testar as regras sem abrir o jogo, use os comandos da seção [Testes](MECA
 
 ## Manutenção
 
-A versão 1.0 encerra o desenvolvimento de novas funções por enquanto. A prioridade é corrigir eventuais falhas.
+A versão 1.1 encerra o desenvolvimento de novas funções por enquanto. A prioridade é corrigir eventuais falhas.
 
 ## Estrutura
 
